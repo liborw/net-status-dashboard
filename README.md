@@ -5,10 +5,13 @@ A small Rust service that periodically pings a list of hosts, records each resul
 ## Run with Docker Compose
 
 ```sh
-cp .env.example .env
+cp -n .env.example .env
+cp -n compose.yml.example compose.yml
 # Edit .env to set your targets, then start the service:
 docker compose up --build -d
 ```
+
+`compose.yml` is ignored by Git so you can customize it locally. Keep shared defaults in `compose.yml.example`.
 
 Open <http://127.0.0.1:3000/> (or the `PORT` you configured). The monitor starts checking immediately and defaults to a 30-second interval. Set `MONITOR_INTERVAL_SECONDS` to change it. `MONITOR_TARGETS` accepts comma-separated hostnames or IPv4/IPv6 addresses, provided the container can reach them. `127.0.0.1` checks the container itself, not the Docker host. Compose reads these settings from `.env`; exported environment variables take precedence.
 
