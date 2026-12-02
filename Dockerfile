@@ -1,6 +1,6 @@
 FROM rust:1.100-bookworm AS build
 WORKDIR /app
-COPY Cargo.toml Cargo.lock ./
+COPY Cargo.toml Cargo.lock build.rs styles.css ./
 COPY src ./src
 COPY toasty ./toasty
 RUN --mount=type=cache,target=/usr/local/cargo/registry \

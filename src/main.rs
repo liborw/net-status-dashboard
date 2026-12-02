@@ -1,3 +1,4 @@
+mod components;
 mod probe;
 mod report;
 mod store;
@@ -91,8 +92,10 @@ async fn run(config: Config) -> Result<()> {
         .with(report::State {
             db: db.clone(),
             targets: config.targets.clone(),
+            interval_ms: config.interval.as_millis() as i64,
         })
         .page(report::index)
+        .route(report::stylesheet)
         .build();
     tracing::info!(targets = ?config.targets, interval = ?config.interval, "starting monitor");
     let worker = tokio::spawn(monitor(db, config));
