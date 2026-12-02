@@ -1,0 +1,21 @@
+services:
+  monitor:
+    build: .
+    environment:
+      MONITOR_TARGETS: "${MONITOR_TARGETS:-127.0.0.1,1.1.1.1}"
+      MONITOR_INTERVAL_SECONDS: "${MONITOR_INTERVAL_SECONDS:-30}"
+      PORT: "${PORT:-3000}"
+    ports:
+      - host_ip: "${HOST:-127.0.0.1}"
+        published: "${PORT:-3000}"
+        target: ${PORT:-3000}
+    volumes:
+      - status-data:/data
+    cap_drop:
+      - ALL
+    sysctls:
+      net.ipv4.ping_group_range: "10001 10001"
+    restart: unless-stopped
+
+volumes:
+  status-data:
